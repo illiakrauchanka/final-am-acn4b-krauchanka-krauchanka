@@ -39,7 +39,7 @@
 | **Email del profesor** | sergiod.medina@davinci.edu.ar |
 | **Comisión** | AM-ACN4B |
 | **Año / Cuatrimestre** | 2026 / 2.° cuatrimestre |
-| **Turno** | *(completar: mañana / tarde / noche)* |
+| **Turno** | noche |
 | **Sede** | *(completar)* |
 
 ---
