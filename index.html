@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTraveler — Final Aplicaciones Móviles (AM-ACN4B)</title>
+<meta name="description" content="App Android para viajeros: chequea si los medicamentos que llevás están prohibidos o restringidos en el país de destino. Java 11, Firebase Auth+Firestore, Room, Glide, ML Kit OCR, OpenFDA.">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #A50D26;
+    --bg: #FFFFFF;
+    --surface: #FBF7F4;
+    --surface-2: #F2ECE8;
+    --text: #1A1A1A;
+    --text-2: #5C5C5C;
+    --accent: #FDECEC;
+    --border: #E5DED9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--red); text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 80px 24px 60px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--red-dark);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    border: 1px solid #F5D9DD;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .hero h1 .accent { color: var(--red); }
+  .hero .tagline {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-2);
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+  .cta {
+    display: inline-flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 1px solid transparent;
+  }
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(200, 16, 46, 0.25);
+  }
+  .btn-primary:hover { background: var(--red-dark); box-shadow: 0 4px 12px rgba(200, 16, 46, 0.35); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: var(--surface); border-color: var(--text-2); }
+
+  /* Ornament strip */
+  .ornament {
+    height: 8px;
+    background:
+      linear-gradient(45deg, var(--red) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(-45deg, var(--red) 25%, transparent 25%) 0 0/16px 16px,
+      linear-gradient(45deg, transparent 75%, var(--red) 75%) 8px 8px/16px 16px,
+      linear-gradient(-45deg, transparent 75%, var(--red) 75%) 8px 8px/16px 16px,
+      var(--accent);
+  }
+
+  /* Sections */
+  section { padding: 64px 24px; max-width: 1100px; margin: 0 auto; }
+  section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  section .eyebrow {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  section .lead {
+    color: var(--text-2);
+    font-size: 17px;
+    margin-bottom: 40px;
+    max-width: 720px;
+  }
+
+  /* Highlights grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+  .card .icon {
+    width: 40px; height: 40px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--red);
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* Screenshots */
+  .screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .shot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .shot:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #000;
+  }
+  .shot .caption {
+    padding: 16px 20px;
+  }
+  .shot .caption strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .shot .caption span {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  /* Specs table */
+  .specs {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .specs table { width: 100%; border-collapse: collapse; }
+  .specs td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .specs tr:last-child td { border-bottom: none; }
+  .specs td:first-child {
+    font-weight: 600;
+    width: 220px;
+    color: var(--text-2);
+  }
+  .specs td:last-child code {
+    background: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--red-dark);
+    border: 1px solid var(--border);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-2);
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+  footer a { color: var(--red); }
+
+  /* Repo chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Lang flags */
+  .langs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .lang {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lang .code {
+    color: var(--red);
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">APLICACIONES MÓVILES · AM-ACN4B · FINAL</div>
+  <h1>MedTraveler</h1>
+  <p class="tagline">
+    App Android para viajeros: chequea si los medicamentos que llevás están
+    prohibidos o restringidos en el país de destino. Escaneá la caja con la
+    cámara, identificamos la sustancia activa y te avisamos si hay problema.
+  </p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka/blob/main/README.md">
+      📄 Ver informe completo
+    </a>
+    <a class="btn btn-secondary" href="https://github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka">
+      ⌥ Código en GitHub
+    </a>
+  </div>
+  <div class="chips">
+    <span class="chip">Java 11</span>
+    <span class="chip">minSdk 24 · targetSdk 36</span>
+    <span class="chip">Firebase Auth</span>
+    <span class="chip">Firestore</span>
+    <span class="chip">Room</span>
+    <span class="chip">Glide</span>
+    <span class="chip">ML Kit OCR</span>
+    <span class="chip">OpenFDA</span>
+  </div>
+</header>
+
+<div class="ornament"></div>
+
+<section>
+  <div class="eyebrow">Pantallas</div>
+  <h2>Las 8 pantallas de la app</h2>
+  <p class="lead">
+    Splash con intro de video, bienvenida con EULA y selección de países,
+    lista de medicamentos por país, detalle con extracto de ley, búsqueda en vivo,
+    autenticación, perfil con tus medicamentos guardados y escaneo OCR.
+  </p>
+  <div class="screenshots">
+    <div class="shot">
+      <img src="docs/screenshots/01_welcome.png" alt="Welcome" loading="lazy">
+      <div class="caption"><strong>1. Welcome</strong><span>EULA + selector de país (hasta 3)</span></div>
+    </div>
+    <div class="shot">
+      <img src="docs/screenshots/02_medlist.png" alt="Lista de medicamentos" loading="lazy">
+      <div class="caption"><strong>2. MedicineList</strong><span>Secciones por país con badges</span></div>
+    </div>
+    <div class="shot">
+      <img src="docs/screenshots/03_detail.png" alt="Detalle" loading="lazy">
+      <div class="caption"><strong>3. MedicineDetail</strong><span>Extracto de ley + fuente oficial</span></div>
+    </div>
+    <div class="shot">
+      <img src="docs/screenshots/04_search.png" alt="Búsqueda" loading="lazy">
+      <div class="caption"><strong>4. Search</strong><span>Filtro en vivo por nombre o sustancia</span></div>
+    </div>
+    <div class="shot">
+      <img src="docs/screenshots/05_auth.png" alt="Auth" loading="lazy">
+      <div class="caption"><strong>5. Auth</strong><span>Email/password + Google Sign-In</span></div>
+    </div>
+    <div class="shot">
+      <img src="docs/screenshots/06_profile.png" alt="Mis medicamentos" loading="lazy">
+      <div class="caption"><strong>6. Profile</strong><span>Mis medicamentos desde Firestore</span></div>
+    </div>
+    <div class="shot">
+      <img src="docs/screenshots/07_drawer.png" alt="Drawer" loading="lazy">
+      <div class="caption"><strong>7. Drawer</strong><span>Menú común a todas las pantallas</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Highlights técnicos</div>
+  <h2>Qué lo hace destacar</h2>
+  <p class="lead">
+    Además del obligatorio (multi-pantalla, ConstraintLayout/LinearLayout, Button,
+    TextView, Firebase Auth + Firestore), la app llega al 10/10 con:
+  </p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🔥</div>
+      <h3>Firebase Auth completo</h3>
+      <p>Login + registro con email/password y Google Sign-In, con eliminación de cuenta atómica (Play policy).</p>
+    </div>
+    <div class="card">
+      <div class="icon">📦</div>
+      <h3>Firestore CRUD</h3>
+      <p>Colección <code>users/{uid}/myMeds</code> con reglas de seguridad por usuario y batch delete.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📷</div>
+      <h3>Escaneo OCR on-device</h3>
+      <p>Google ML Kit Text Recognition identifica el nombre, OpenFDA resuelve la sustancia activa.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Catálogo en tiempo real</h3>
+      <p>Realtime Database descargado por país vía OkHttp, cacheado en Room, con seed inicial embebido.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Diseño vyshyvanka</h3>
+      <p>Identidad visual bielorrusa: blanco, rojo folk <code>#C8102E</code>, ornamento de diamantes en todas las pantallas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🗣️</div>
+      <h3>5 idiomas</h3>
+      <div class="langs">
+        <span class="lang"><span class="code">EN</span>English</span>
+        <span class="lang"><span class="code">ES</span>Español</span>
+        <span class="lang"><span class="code">BE</span>Беларуская</span>
+        <span class="lang"><span class="code">UK</span>Українська</span>
+        <span class="lang"><span class="code">ZH</span>中文</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="icon">🧪</div>
+      <h3>Suite de tests</h3>
+      <p>12 unit tests + 3 instrumented con MockWebServer. CI corre en GitHub Actions en cada push.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📐</div>
+      <h3>Recursos separados</h3>
+      <p>Todos los strings en <code>strings.xml</code>, dimens en <code>dimens.xml</code>, colors en <code>colors.xml</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Stack</div>
+  <h2>Tecnologías</h2>
+  <div class="specs">
+    <table>
+      <tr><td>Lenguaje</td><td><code>Java 11</code></td></tr>
+      <tr><td>UI</td><td><code>AndroidX AppCompat</code> · <code>Material Components</code></td></tr>
+      <tr><td>Layouts</td><td><code>ConstraintLayout</code> · <code>LinearLayout</code> · <code>ScrollView</code></td></tr>
+      <tr><td>Backend</td><td><code>Firebase Auth</code> · <code>Firestore</code> · <code>Realtime Database</code> (REST)</td></tr>
+      <tr><td>HTTP</td><td><code>OkHttp 4.12</code></td></tr>
+      <tr><td>Cache local</td><td><code>Room</code> (DAO + transacción)</td></tr>
+      <tr><td>Imágenes</td><td><code>Glide</code> (URL → Wikimedia)</td></tr>
+      <tr><td>OCR</td><td><code>Google ML Kit Text Recognition</code> (on-device)</td></tr>
+      <tr><td>API externa</td><td><code>api.fda.gov/drug/label.json</code> (OpenFDA)</td></tr>
+      <tr><td>CI</td><td><code>GitHub Actions</code> · JDK 21 · Gradle 9.3.1</td></tr>
+      <tr><td>Versionado</td><td><code>Git</code> · <code>Conventional Commits</code></td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong>MedTraveler</strong> — Final de Aplicaciones Móviles (AM-ACN4B) · 2026<br>
+    <a href="https://github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka">github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka</a>
+  </p>
+</footer>
+
+</body>
+</html>
