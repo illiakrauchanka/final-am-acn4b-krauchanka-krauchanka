@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="bottom|end"
+            android:src="@drawable/ornament_watermark"
+            android:importantForAccessibility="no"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_screen">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView android:id="@+id/txt_eula_title"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/eula_title" android:textSize="@dimen/text_size_title"
+                        android:textStyle="bold" android:textColor="@color/text_primary"/>
+
+                    <TextView android:id="@+id/txt_eula_body"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium" android:text="@string/eula_body"
+                        android:textColor="@color/text_secondary"/>
+
+                    <CheckBox android:id="@+id/chk_eula"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium" android:text="@string/eula_checkbox"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView android:id="@+id/txt_question"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/welcome_question"
+                        android:textSize="@dimen/text_size_section" android:textStyle="bold"
+                        android:textColor="@color/text_primary"/>
+
+                    <LinearLayout android:id="@+id/spinner_container"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:layout_marginTop="@dimen/spacing_medium"/>
+
+                    <Button android:id="@+id/btn_add_country"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium" android:text="@string/welcome_add_country"
+                        style="?attr/borderlessButtonStyle"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button android:id="@+id/btn_check"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/padding_section"
+                android:layout_marginHorizontal="12dp"
+                android:text="@string/welcome_check"
+                android:enabled="false"
+                android:backgroundTint="@color/color_primary"
+                android:textColor="@color/text_on_primary"/>
+
+        </LinearLayout>
+    </FrameLayout>
+</ScrollView>
