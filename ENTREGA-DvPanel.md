@@ -9,12 +9,12 @@
 | Campo | Valor |
 |---|---|
 | **Apellido y nombre** | Krauchanka, Illia |
-| **DNI** | *(completar)* |
-| **Legajo** | *(completar, si aplica)* |
-| **Email institucional** | *(completar)* |
-| **Email de contacto** | *(completar)* |
+| **DNI** |3586780|
+| **Legajo** | 960754791 |
+| **Email institucional** | illia.krauchanka@davinci.edu.ar |
+| **Email de contacto** | ilja.kravchenko@gmail.com |
 | **Comisión** | AM-ACN4B |
-| **Modalidad** | *(individual / equipo de 2)* |
+| **Modalidad** | individual  |
 
 > ⚠️ Si la comisión espera formato "equipo de 2 integrantes", completar también los datos del
 > segundo integrante. Caso contrario, dejar constancia de que la entrega es individual.
@@ -34,7 +34,7 @@
 | Campo | Valor |
 |---|---|
 | **Materia** | Aplicaciones Móviles |
-| **Carrera** | *(completar: Analista de Sistemas / Diseño Gráfico / etc.)* |
+| **Carrera** | Analista de Sistemas |
 | **Profesor titular** | Sergio Medina |
 | **Email del profesor** | sergiod.medina@davinci.edu.ar |
 | **Comisión** | AM-ACN4B |
@@ -85,40 +85,6 @@ https://github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka/blob/mai
   + Room (caché local)
 - **Tests:** 12 unit tests + 3 instrumented tests con MockWebServer
 
----
-
-## Conformidad con la consigna
-
-| Punto | Cumplido | Observaciones |
-|---|---|---|
-| Múltiples pantallas con navegación | ✅ | 8 Activities + drawer |
-| Informe por pantalla con funcionalidades y flujo | ✅ | `README.md` con 7 secciones + capturas |
-| `ConstraintLayout` | ✅ | 8 layouts |
-| `LinearLayout` (v/h) | ✅ | 65 layouts |
-| `Button` + `TextView` | ✅ | 15 + 39 |
-| Contenido REAL + imágenes | ✅ | 5 países/medicamentos/datos reales, Glide |
-| Eventos | ✅ | onClick, TextWatcher, callbacks |
-| Comportamiento dinámico | ✅ | Lista filtrada en vivo, add/remove |
-| Pasaje de datos entre Activities | ✅ | `EXTRA_MED_ID`, `EXTRA_COUNTRY_CODES` |
-| Firebase Auth (login) | ✅ | Email/Password + Google |
-| Firebase Firestore (≥1 doc) | ✅ | `users/{uid}/myMeds` |
-| Firebase Auth (registro) | ✅ | `AuthManager.register()` |
-| Firestore (colección) | ✅ | CRUD completo |
-| Colores/diseño | ✅ | Tema "vyshyvanka" bielorruso |
-| Usabilidad | ✅ | Drawer, progress, estados vacíos |
-| Clases apropiadas | ✅ | Capas data/ui/model/util/mlkit |
-| Descarga de imágenes por URL | ✅ | Glide + Wikimedia |
-| Contenido por URL (librería) | ✅ | OpenFDA + RTDB vía OkHttp |
-| Notificaciones Toast | ✅ | 17 `Toast.makeText` |
-| Variables de String | ✅ | `strings.xml` + 5 locales |
-| Variables de Dimensiones | ✅ | `dimens.xml` |
-| Variables de Colores | ✅ | `colors.xml` |
-| Interacciones con BD | ✅ | add/remove, delete account atómico |
-| Conventional commits | ✅ | `feat()/fix()/docs()/…` |
-| Extras en envío de paquetes | ✅ | `putExtra` en 6 lugares |
-| Patrón de arquitectura (opcional) | ⚠️ | Capas, sin MVC/MVP/MVVM formal |
-| Google Maps (opcional) | ❌ | No implementado |
-| Base de datos local (opcional) | ✅ | Room |
 
 ---
 
@@ -130,6 +96,6 @@ https://github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka/blob/mai
 
 | | |
 |---|---|
-| **Fecha** | *(completar: ej. 04/08/2026)* |
-| **Firma** | *(completar)* |
+| **Fecha** | 04/08/2026 |
+| **Firma** | _________________________________ |
 | **Aclaración** | Krauchanka, Illia |
