@@ -94,7 +94,7 @@ https://github.com/illiakrauchanka/final-am-acn4b-krauchanka-krauchanka/blob/mai
 > corresponde) y que comprendo las consecuencias académicas de cualquier detection de
 > plagio o falta de autoría.*
 
-| | |
+| Campo | Valor |
 |---|---|
 | **Fecha** | 04/08/2026 |
 | **Firma** | _________________________________ |
